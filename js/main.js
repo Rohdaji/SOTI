@@ -608,12 +608,17 @@
   $$('[data-ops]').forEach((el) => (O[el.dataset.ops] = el));
   const termEl = O.term.querySelector('.term');
   const feedEl = O.soc.querySelector('.soc__feed');
+  const capNow = $('.ops__now');
+  const capResult = $('.ops__result');
   const statEls = {};
   O.soc.querySelectorAll('[data-src]').forEach((el) => (statEls[el.dataset.src] = el.querySelector('b')));
 
   // stage: where the packet is caught — fw (blocked), ids (network detection), host (Wazuh agent)
   const SCENARIOS = [
     {
+      title: '포트 스캔',
+      desc: '서버에서 열려 있는 서비스를 찾습니다.',
+      result: 'Suricata가 네트워크에서 스캔 패턴을 탐지했습니다.',
       cmd: 'nmap -sS -T4 10.0.1.0/24',
       out: ['Starting Nmap 7.94 ( https://nmap.org )', 'Nmap scan report for web-01 (10.0.1.10)', '<ok>22/tcp  open  ssh</ok>', '<ok>80/tcp  open  http</ok>'],
       stage: 'ids',
@@ -621,6 +626,9 @@
       alert: { src: 'Suricata', sev: 'medium', msg: 'ET SCAN — Nmap SYN 스캔 탐지' },
     },
     {
+      title: '원격 데스크톱 접속 시도',
+      desc: '외부에 막아 둔 3389 포트로 접속을 시도합니다.',
+      result: 'OPNsense 방화벽이 접속을 차단했습니다.',
       cmd: 'nc -zv 10.0.1.20 3389',
       out: ['nc: connect to 10.0.1.20 port 3389 (tcp) failed: Connection timed out'],
       stage: 'fw',
@@ -628,6 +636,9 @@
       alert: { src: 'OPNsense', sev: 'low', msg: '차단 · 3389/tcp → db-01' },
     },
     {
+      title: 'SSH 무차별 대입',
+      desc: '비밀번호 목록으로 SSH 로그인을 반복 시도합니다.',
+      result: 'web-01의 Wazuh 에이전트가 반복된 로그인 실패를 탐지했습니다.',
       cmd: 'hydra -l root -P rockyou.txt ssh://10.0.1.10',
       out: ['[DATA] attacking ssh://10.0.1.10:22/', '<warn>[STATUS] 412.00 tries/min</warn>'],
       stage: 'host',
@@ -635,6 +646,9 @@
       alert: { src: 'Wazuh', sev: 'high', msg: 'sshd 무차별 대입 시도 · web-01' },
     },
     {
+      title: 'SQL 인젝션',
+      desc: '웹 요청에 SQL 구문을 끼워 넣어 데이터베이스를 노립니다.',
+      result: 'Suricata가 요청 속 SQL 공격 패턴을 탐지했습니다.',
       cmd: "sqlmap -u 'http://10.0.1.10/item?id=1' --batch",
       out: ['[INFO] testing connection to the target URL', "<warn>[INFO] GET parameter 'id' appears to be injectable</warn>"],
       stage: 'ids',
@@ -642,6 +656,9 @@
       alert: { src: 'Suricata', sev: 'high', msg: 'SQL Injection 시도 (UNION SELECT)' },
     },
     {
+      title: '웹셸 업로드',
+      desc: '업로드 기능을 악용해 서버에 악성 스크립트를 올립니다.',
+      result: 'Wazuh가 웹 디렉터리에 새로 생긴 파일을 탐지했습니다.',
       cmd: 'curl -F file=@shell.php http://10.0.1.10/upload',
       out: ['<ok>{"status":"uploaded"}</ok>'],
       stage: 'host',
@@ -649,6 +666,9 @@
       alert: { src: 'Wazuh', sev: 'critical', msg: '파일 무결성 · /var/www/html/shell.php 생성' },
     },
     {
+      title: 'SSH 접속 시도',
+      desc: '다른 서버(dev-01)에 관리자 계정으로 접속을 시도합니다.',
+      result: 'Wazuh가 dev-01의 인증 실패 기록을 탐지했습니다.',
       cmd: 'ssh admin@10.0.1.30',
       out: ['admin@10.0.1.30: Permission denied (publickey).'],
       stage: 'host',
@@ -870,11 +890,29 @@
     setTimeout(() => el.classList.remove('bump'), 600);
   }
 
+  /* caption */
+  function setCaption(sc, i) {
+    capNow.classList.add('swap');
+    capResult.classList.remove('show');
+    setTimeout(() => {
+      capNow.querySelector('.ops__step').textContent = `${String(i + 1).padStart(2, '0')} / ${String(SCENARIOS.length).padStart(2, '0')}`;
+      capNow.querySelector('.ops__title').textContent = sc.title;
+      capNow.querySelector('.ops__desc').textContent = sc.desc;
+      capNow.classList.remove('swap');
+    }, reduceMotion ? 0 : 250);
+  }
+
+  function showResult(sc) {
+    capResult.textContent = `→ ${sc.result}`;
+    capResult.classList.add('show');
+  }
+
   /* scenario loop */
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  async function playScenario(sc, token) {
+  async function playScenario(sc, i, token) {
     const live = () => token === ops.run;
+    setCaption(sc, i);
 
     // type the command
     let typed = '';
@@ -907,6 +945,7 @@
     const catcher = sc.stage === 'host' ? O[sc.host] : O[sc.stage];
     const at = sc.stage === 'host' ? opsBox(O[sc.host]) : opsBox(catcher);
     hit(catcher);
+    showResult(sc);
     ops.bursts.push({ x: at.x, y: at.y, t0: performance.now(), color: '255, 255, 255' });
     renderTerm(false);
 
@@ -921,7 +960,7 @@
   async function opsLoop(token) {
     await pause(2100); // let the panels and wires settle
     for (let i = 0; token === ops.run; i = (i + 1) % SCENARIOS.length) {
-      await playScenario(SCENARIOS[i], token);
+      await playScenario(SCENARIOS[i], i, token);
       await pause(900);
     }
   }
@@ -930,6 +969,7 @@
     ops.lines = [];
     ops.stats = {};
     feedEl.innerHTML = '';
+    capResult.classList.remove('show');
     Object.values(statEls).forEach((el) => (el.textContent = '0'));
     renderTerm(false);
   }
@@ -945,6 +985,8 @@
         ops.lines.push(`${PROMPT}<span class="t-cmd">${esc(sc.cmd)}</span>`, ...sc.out.map(outLine));
         pushAlert(sc.alert);
       });
+      setCaption(SCENARIOS[3], 3);
+      showResult(SCENARIOS[3]);
       renderTerm(false);
       opsFrame(ops.t0);
       return;
