@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOTI — 보안을 더하다</title>
+  <meta name="description" content="SOTI (Security Over Tech Info) — 우석대학교 정보보안 동아리" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- Global nav -->
+  <header class="gnav">
+    <div class="gnav__inner">
+      <a class="brand" href="#top" aria-label="SOTI 홈">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3 27 7.5V16c0 6.4-4.6 11-11 13C9.6 27 5 22.4 5 16V7.5z" />
+          <path d="M16 11v10M11 16h10" />
+        </svg>
+        <span>SOTI</span>
+      </a>
+      <nav class="gnav__links" id="nav">
+        <a href="#about">About</a>
+        <a href="#history">History</a>
+        <a href="#members">Members</a>
+        <a href="#project">Project</a>
+        <a href="#board">FreeBoard</a>
+        <a href="mailto:contact@soti.or.kr">Contact</a>
+      </nav>
+      <button class="gnav__toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-side page indicator (built by js from the page list) -->
+  <nav class="rail" aria-label="페이지 위치"></nav>
+
+  <!-- page gauge: fills as you scroll, flips the page when full -->
+  <div class="gauge" aria-hidden="true">
+    <span class="gauge__label"></span>
+    <span class="gauge__ring">
+      <svg class="gauge__svg" viewBox="0 0 44 44">
+        <circle class="gauge__track" cx="22" cy="22" r="20" />
+        <circle class="gauge__fill" cx="22" cy="22" r="20" pathLength="1" />
+      </svg>
+      <svg class="gauge__arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+    </span>
+  </div>
+
+  <!-- Paged stage: one wheel / swipe / key = one step -->
+  <main class="pages">
+    <!-- ───────── Page: Intro ───────── -->
+    <section class="page hero" id="top" data-label="Intro">
+      <div class="glow" aria-hidden="true"></div>
+
+      <div class="frame" aria-hidden="true">
+        <svg class="frame__svg"><rect class="frame__rect" pathLength="1" /></svg>
+      </div>
+
+      <div class="center">
+        <p class="eyebrow reveal" style="--d: 0">Information Security Club</p>
+
+        <h1 class="title" aria-label="SOTI">
+          <span class="title__text" aria-hidden="true">
+            <span class="ch">S</span><span class="ch">O</span><span class="ch">T</span><span class="ch">I</span>
+          </span>
+        </h1>
+
+        <p class="slogan reveal" style="--d: 5">보안을 <strong>더하다.</strong></p>
+
+        <ul class="acronym reveal" style="--d: 6" aria-label="Security Over Tech Info">
+          <li><b>S</b>ecurity</li>
+          <li><b>O</b>ver</li>
+          <li><b>T</b>ech</li>
+          <li><b>I</b>nfo</li>
+        </ul>
+
+        <div class="cta reveal" style="--d: 7">
+          <a class="btn btn--primary" href="#project">SOTI 알아보기</a>
+          <a class="btn btn--link" href="#history">연혁 보기 <span aria-hidden="true">›</span></a>
+        </div>
+      </div>
+
+      <p class="footnote footnote--left reveal" style="--d: 8">Est. 2023.04.18 · Woosuk University</p>
+      <a class="scroll reveal" style="--d: 8" href="#history" aria-label="다음 페이지">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </a>
+    </section>
+
+    <!-- ───────── Page: History ───────── -->
+    <section class="page history" id="history" data-label="History">
+      <div class="history__inner">
+        <header class="history__head">
+          <p class="eyebrow sr">Since 2023</p>
+          <h2 class="sr" style="--d: 1">History</h2>
+        </header>
+
+        <!-- vertical timeline: add a <li> to extend; it scrolls inside once it outgrows the screen -->
+        <div class="tl" data-scroll>
+          <div class="tl__body">
+            <div class="tl__line" aria-hidden="true"><span class="tl__fill"></span></div>
+            <ol class="tl__list">
+            <li class="tl__year"><span>2023</span></li>
+
+            <li class="tl__item">
+              <time class="tl__date" datetime="2023-04-18">04.18</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>SOTI 창설 <span class="tl__tag">Birthday</span></h3>
+                <p>Security Over Tech Info. 우석대학교 정보보안 동아리의 시작.</p>
+              </div>
+            </li>
+
+            <li class="tl__item">
+              <time class="tl__date" datetime="2023-05-18">05.18</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>SOTI Web Hacking Challenge 1st <span class="tl__tag">Club Final Test</span></h3>
+                <p>첫 번째 SOTI 웹 해킹 챌린지.</p>
+              </div>
+            </li>
+
+            <li class="tl__item">
+              <time class="tl__date" datetime="2023-06-18">06.18</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>CODEGATE 2023 참가 <span class="tl__tag">CODEGATE</span></h3>
+                <p>팀 ‘삼례를 아시나요’로 출전.</p>
+              </div>
+            </li>
+
+            <li class="tl__item">
+              <time class="tl__date" datetime="2023-07-10">07.10</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>웹 · 시스템 해킹 교육 시작 <span class="tl__tag">Education</span></h3>
+                <p>웹 해킹과 시스템 해킹 교육 과정 시작.</p>
+              </div>
+            </li>
+
+            <li class="tl__item">
+              <time class="tl__date" datetime="2023-08-07">08.07</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>Wori Bank Web Hacking Challenge <span class="tl__tag">Penetration Test</span></h3>
+                <p>팀 Sotistory로 참가.</p>
+              </div>
+            </li>
+
+            <li class="tl__year"><span>2024</span></li>
+
+            <li class="tl__item tl__item--award">
+              <time class="tl__date" datetime="2024-06-27">06.27</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>제2회 전라남도 웹 취약점 경진대회 <span class="tl__tag">우수상</span></h3>
+                <p>본선 진출, 우수상 수상.</p>
+              </div>
+            </li>
+
+            <li class="tl__item tl__item--award">
+              <time class="tl__date" datetime="2024-09-23">09.23</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>제4회 모의해킹 경진대회 (WooriCON) <span class="tl__tag">대상</span></h3>
+                <p>우리은행 · 금융보안원 주최, 대상 수상.</p>
+              </div>
+            </li>
+
+            <li class="tl__item tl__item--award">
+              <time class="tl__date" datetime="2024-10-02">10.02</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>제5회 호남 사이버보안 콘퍼런스 웹 취약점 경진대회 <span class="tl__tag">장려상</span></h3>
+                <p>장려상 수상.</p>
+              </div>
+            </li>
+
+            <li class="tl__year"><span>2025</span></li>
+
+            <li class="tl__item tl__item--award">
+              <time class="tl__date" datetime="2025-08-18">08.18</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>우리콘 우수상 수상 <span class="tl__tag">우수상</span></h3>
+                <p>2025 우리콘에서 우수상을 수상했습니다.</p>
+              </div>
+            </li>
+
+            <li class="tl__year"><span>2026</span></li>
+
+            <li class="tl__item">
+              <time class="tl__date" datetime="2026-04-25">04.25</time>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>핵테온 참가 <span class="tl__tag">HackTheon</span></h3>
+                <p>HackTheon 2026 출전.</p>
+              </div>
+            </li>
+
+            <li class="tl__item tl__item--end">
+              <span class="tl__date" aria-hidden="true"></span>
+              <span class="tl__node" aria-hidden="true"></span>
+              <div class="tl__content">
+                <h3>To be continued.</h3>
+                <p><a href="mailto:contact@soti.or.kr">contact@soti.or.kr</a></p>
+              </div>
+            </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Page: Members ───────── -->
+    <section class="page members" id="members" data-label="Members">
+      <div class="members__inner">
+        <header class="members__head">
+          <p class="eyebrow sr">역대 기수</p>
+          <h2 class="sr" style="--d: 1">함께한 사람들</h2>
+        </header>
+
+        <!-- one <li class="gen"> per generation; timing indices are set by js -->
+        <div class="gens-wrap" data-scroll>
+          <ol class="gens">
+          <li class="gen">
+            <span class="gen__node" aria-hidden="true"></span>
+            <p class="gen__no"><b>1</b>기</p>
+            <p class="gen__term">2023 · 1년</p>
+            <div class="gen__lead">
+              <span class="gen__role">회장</span>
+              <strong class="gen__name">김재환</strong>
+            </div>
+            <div class="gen__team">
+              <span class="gen__role">팀원</span>
+              <ul class="gen__members">
+                <li>송지호</li>
+                <li>조용민</li>
+                <li>이동근</li>
+                <li>홍윤택</li>
+                <li>최보규</li>
+                <li>성현</li>
+                <li>김대은</li>
+                <li>이택근</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="gen">
+            <span class="gen__node" aria-hidden="true"></span>
+            <p class="gen__no"><b>2</b>기</p>
+            <p class="gen__term">2024 · 1년</p>
+            <div class="gen__lead">
+              <span class="gen__role">회장</span>
+              <strong class="gen__name">안이섭</strong>
+            </div>
+            <div class="gen__team">
+              <span class="gen__role">팀원</span>
+              <ul class="gen__members">
+                <li>송지호</li>
+                <li>최건우</li>
+                <li>김대은</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="gen">
+            <span class="gen__node" aria-hidden="true"></span>
+            <p class="gen__no"><b>3</b>기</p>
+            <p class="gen__term">2025 · 1년</p>
+            <div class="gen__lead">
+              <span class="gen__role">회장</span>
+              <strong class="gen__name">김대은</strong>
+            </div>
+            <div class="gen__team">
+              <span class="gen__role">팀원</span>
+              <ul class="gen__members">
+                <li>노재을</li>
+                <li>최건우</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="gen">
+            <span class="gen__node" aria-hidden="true"></span>
+            <p class="gen__no"><b>4</b>기</p>
+            <p class="gen__term">2026 · 6개월</p>
+            <div class="gen__lead">
+              <span class="gen__role">회장</span>
+              <strong class="gen__name">조용민</strong>
+            </div>
+            <div class="gen__team">
+              <span class="gen__role">팀원</span>
+              <ul class="gen__members">
+                <li>노재을</li>
+                <li>박세창</li>
+              </ul>
+            </div>
+          </li>
+          <li class="gen">
+            <span class="gen__node" aria-hidden="true"></span>
+            <p class="gen__no"><b>5</b>기</p>
+            <p class="gen__term">2027 부임 예정</p>
+            <div class="gen__lead">
+              <span class="gen__role">회장</span>
+              <strong class="gen__name">노재을</strong>
+            </div>
+            <div class="gen__team">
+              <span class="gen__role">팀원</span>
+              <ul class="gen__members">
+                <li>박세창</li>
+              </ul>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- ───────── Page: Project ───────── -->
+    <section class="page project" id="project" data-label="Project">
+      <div class="project__inner" data-scroll>
+        <header class="project__head">
+          <p class="eyebrow sr">What we do</p>
+          <h2 class="sr" style="--d: 1">Red vs Blue.</h2>
+          <p class="project__lead sr" style="--d: 2">동아리 내부 인프라를 직접 구축하고, 클라우드 인스턴스를 공격하고, <br />각 보안 솔루션에서 침입을 탐지합니다.</p>
+          <ul class="project__status sr" style="--d: 3">
+            <li><b>Now</b>동아리 내부 인프라 구축</li>
+            <li><b>Goal</b>레드팀 · 블루팀 침입 탐지</li>
+          </ul>
+        </header>
+
+        <!-- attack terminal · topology · security events; wires and packets are drawn by js -->
+        <div class="ops">
+          <canvas class="ops__fx" aria-hidden="true"></canvas>
+
+          <section class="win win--red" data-ops="term" aria-label="Red Team 공격 터미널 (데모)">
+            <header class="win__bar">
+              <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win__title"><svg aria-hidden="true" focusable="false" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.778 5.943s-1.97-.13-5.327.92c-3.42 1.07-5.36 2.587-5.36 2.587s5.098-2.847 10.852-3.008zm7.351 3.095l.257-.017s-1.468-1.78-4.278-2.648c1.58.642 2.954 1.493 4.021 2.665zm.42.74c.039-.068.166.217.263.337.004.024.01.039-.045.027-.005-.025-.013-.032-.013-.032s-.135-.08-.177-.137c-.041-.057-.049-.157-.028-.195zm3.448 8.479s.312-3.578-5.31-4.403a18.277 18.277 0 0 0-2.524-.187c-4.506.06-4.67-5.197-1.275-5.462 1.407-.116 3.087.643 4.73 1.408-.007.204.002.385.136.552.134.168.648.35.813.445.164.094.691.43 1.014.85.07-.131.654-.512.654-.512s-.14.003-.465-.119c-.326-.122-.713-.49-.722-.511-.01-.022-.015-.055.06-.07.059-.049-.072-.207-.13-.265-.058-.058-.445-.716-.454-.73-.009-.016-.012-.031-.04-.05-.085-.027-.46.04-.46.04s-.575-.283-.774-.893c.003.107-.099.224 0 .469-.3-.127-.558-.344-.762-.88-.12.305 0 .499 0 .499s-.707-.198-.82-.85c-.124.293 0 .469 0 .469s-1.153-.602-3.069-.61c-1.283-.118-1.55-2.374-1.43-2.754 0 0-1.85-.975-5.493-1.406-3.642-.43-6.628-.065-6.628-.065s6.45-.31 11.617 1.783c.176.785.704 2.094.989 2.723-.815.563-1.733 1.092-1.876 2.97-.143 1.878 1.472 3.53 3.474 3.58 1.9.102 3.214.116 4.806.942 1.52.84 2.766 3.4 2.89 5.703.132-1.709-.509-5.383-3.5-6.498 4.181.732 4.549 3.832 4.549 3.832zM12.68 5.663l-.15-.485s-2.484-.441-5.822-.204C3.37 5.211 0 6.38 0 6.38s6.896-1.735 12.68-.717Z"/></svg>red@kali</span>
+              <span class="win__tag">Red Team</span>
+            </header>
+            <pre class="win__body term" aria-hidden="true"></pre>
+          </section>
+
+          <div class="topo" data-ops="topo">
+            <div class="topo__node" data-ops="fw">
+              <span class="topo__icon"><svg aria-hidden="true" focusable="false" class="lucide lucide-brick-wall" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M12 9v6" /> <path d="M16 15v6" /> <path d="M16 3v6" /> <path d="M3 15h18" /> <path d="M3 9h18" /> <path d="M8 15v6" /> <path d="M8 3v6" /> </svg></span>
+              <span class="topo__text"><strong>OPNsense</strong><small>Firewall</small></span>
+            </div>
+            <div class="topo__node" data-ops="ids">
+              <span class="topo__icon"><svg aria-hidden="true" focusable="false" class="lucide lucide-radar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" /> <path d="M4 6h.01" /> <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" /> <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" /> <path d="M12 18h.01" /> <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" /> <circle cx="12" cy="12" r="2" /> <path d="m13.41 10.59 5.66-5.66" /> </svg></span>
+              <span class="topo__text"><strong>Suricata</strong><small>IDS · IPS</small></span>
+            </div>
+            <div class="topo__vpc" data-ops="vpc">
+              <span class="topo__vpc-label"><svg aria-hidden="true" focusable="false" class="lucide lucide-cloud" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </svg>Cloud VPC · 10.0.1.0/24</span>
+              <div class="topo__hosts">
+                <div class="topo__host" data-ops="web">
+                  <svg aria-hidden="true" focusable="false" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg><strong>web-01</strong><small>10.0.1.10</small><span class="topo__agent">agent</span>
+                </div>
+                <div class="topo__host" data-ops="db">
+                  <svg aria-hidden="true" focusable="false" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg><strong>db-01</strong><small>10.0.1.20</small><span class="topo__agent">agent</span>
+                </div>
+                <div class="topo__host" data-ops="dev">
+                  <svg aria-hidden="true" focusable="false" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg><strong>dev-01</strong><small>10.0.1.30</small><span class="topo__agent">agent</span>
+                </div>
+              </div>
+            </div>
+            <div class="topo__node topo__node--xdr" data-ops="wazuh">
+              <span class="topo__icon"><svg aria-hidden="true" focusable="false" class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span>
+              <span class="topo__text"><strong>Wazuh</strong><small>XDR · SIEM</small></span>
+            </div>
+          </div>
+
+          <section class="win win--blue" data-ops="soc" aria-label="Blue Team 보안 이벤트 (데모)">
+            <header class="win__bar">
+              <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win__title"><svg aria-hidden="true" focusable="false" class="lucide lucide-activity" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /> </svg>Security Events</span>
+              <span class="win__tag">Blue Team</span>
+            </header>
+            <div class="soc__stats">
+              <div data-src="OPNsense"><b>0</b><span>OPNsense</span></div>
+              <div data-src="Suricata"><b>0</b><span>Suricata</span></div>
+              <div data-src="Wazuh"><b>0</b><span>Wazuh</span></div>
+            </div>
+            <ol class="soc__feed" aria-hidden="true"></ol>
+          </section>
+        </div>
+
+        <p class="ops__note sr" style="--d: 4">* 공격 · 탐지 흐름을 보여주는 데모 시뮬레이션입니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
